@@ -2,22 +2,22 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcrypt');
 
 const UserSchema = new mongoose.Schema({
-    username: { type: String, required: true }, // Поле 1
-    email: { type: String, required: true, unique: true }, // Поле 2 (уникальное)
-    password: { type: String, required: true } // Поле 3
+    username: { type: String, required: true },
+    email: { type: String, required: true, unique: true },
+    password: { type: String, required: true }
 }, { timestamps: true });
 
 
-// Хеширование пароля перед сохранением (Исправлено имя на UserSchema)
+//hash
 UserSchema.pre('save', async function () {
-    // Хешируем только если пароль был изменен или новый
+
     if (!this.isModified('password')) return;
 
     try {
         const salt = await bcrypt.genSalt(10);
         this.password = await bcrypt.hash(this.password, salt);
     } catch (error) {
-        throw error; // Просто выбрасываем ошибку наружу
+        throw error;
     }
 });
 
