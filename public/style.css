@@ -1,0 +1,150 @@
+:root {
+    --primary-color: #4a90e2;
+    --danger-color: #e04b4b;
+    --success-color: #2ecc71;
+    --background-color: #f5f7fa;
+    --card-background: #ffffff;
+    --text-color: #333333;
+    --border-color: #e1e4e8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--background-color);
+    color: var(--text-color);
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+}
+
+.card {
+    background: var(--card-background);
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+}
+
+h2, h3 {
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.form-group input, .form-group textarea, .filters-container input, .filters-container select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 16px;
+    background: #fff;
+}
+
+.form-group textarea {
+    resize: vertical;
+    height: 80px;
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+.btn-danger { background-color: var(--danger-color); }
+.btn-secondary { background-color: #95a5a6; }
+
+.toggle-text {
+    margin-top: 15px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.hidden { display: none !important; }
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.filters-container {
+    display: flex;
+    gap: 15px;
+}
+
+.task-item {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #bdc3c7;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.task-item.completed {
+    border-left-color: var(--success-color);
+}
+
+.task-item.completed .task-title-text {
+    text-decoration: line-through;
+    color: #7f8c8d;
+}
+
+.task-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Адаптивность для планшетов и мобильных (Критерий 6) */
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .profile-header, .filters-container, .task-item {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .task-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .btn { width: 100%; text-align: center; }
+}
