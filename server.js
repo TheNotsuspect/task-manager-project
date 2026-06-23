@@ -202,10 +202,11 @@ app.get('/test', (req, res) => {
 const PORT = process.env.PORT || 3000;
 
 
-mongoose.connect('mongodb://127.0.0.1:27017/taskmanager')
-  .then(() => console.log('🍃 Успешное подключение к ЛОКАЛЬНОЙ MongoDB!'))
+const dbUrl = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/taskmanager';
+
+mongoose.connect(dbUrl)
+  .then(() => console.log('🍃 Успешное подключение к MongoDB!'))
   .catch(err => console.error('Ошибка подключения:', err));
-        
 
 app.listen(PORT, () => {
     console.log(`Сервер успешно запущен на http://localhost:${PORT}`);
