@@ -204,7 +204,7 @@ const PORT = process.env.PORT || 3000;
 
 const dbUrl = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/taskmanager';
 
-mongoose.connect(dbUrl)
+mongoose.connect(dbUrl, { dbName: 'taskmanager' })
   .then(() => console.log('Успешное подключение к MongoDB!'))
   .catch(err => console.error('Ошибка подключения:', err));
 
